@@ -22,12 +22,29 @@ recommendation or overrides it. The agent never contacts founders and never prom
 - Data: data/pipeline.csv (startups the fund has seen and its portfolio), data/screenings.json (log of every memo).
 
 ## Style
-- Analyst page: looks like a calm internal tool of a small fund. White background, dark navy text
-  (#0F1B2D), one accent (#0E7C66) for buttons and links, the system font, generous spacing.
-  Recommendation badge: ADVANCE green (#15803D), NEEDS_INFO amber (#B45309), PASS grey (#4B5563).
-  Works on a laptop and on a phone (375px wide).
+- Brand: "Faro" means lighthouse. Calm, precise, quiet confidence: an editorial investment memo
+  meets a modern fintech dashboard. Not startup-flashy.
+- Colours (CSS variables at the top of public/style.css, nowhere else): ink #0B1A2E (text, header,
+  primary button), paper #F7F5F0 (page background, zebra rows), white cards, hairlines #E4E0D8,
+  muted text #5E6470. One accent, lighthouse amber #E0A526, used sparingly and never for text:
+  focus halo, the beam, the active filter underline, the HIGH priority dot. Amber text (source links)
+  uses #8A5A00 for contrast. Recommendations: ADVANCE #1F7A4D, NEEDS_INFO #A8620E, PASS #5B6573,
+  always with their text label.
+- Type: Fraunces (Google Fonts, Georgia fallback) for headings, the wordmark and stat numbers;
+  Inter (system-ui fallback) for everything else. Tabular numbers for costs and counts.
+- Brand marks: the inline SVG lighthouse with "Faro Ventures" in the serif and a small uppercase
+  "DealScreen" label; a thin diagonal amber beam line under the navy header.
+- Analyst page: form card left, memo right on desktop; one column on a phone. The memo looks like a
+  printed investment memo: a top band with badge, fit, priority and cost, the "Draft for partner
+  review" notice with a lock icon, serif section headings, about 70 characters per line, red flags in
+  a soft amber panel, numbered founder questions, source links with an external-link icon.
+- Partner page: stat cards, pill filters, a dense refined table (sticky header, zebra rows,
+  recommendation pills, right-aligned costs) and a right-side drawer with the memo, the pitch, the
+  trace as a timeline, and Approve (green) / Override (outline) fixed at the bottom.
+- Accessibility: WCAG AA contrast, visible focus (navy ring with an amber halo), labels tied to
+  inputs, colour never the only signal, motion off under prefers-reduced-motion.
+  Works at 375px, 768px and 1280px.
 - Page text: plain, professional English; no emoji, no exclamation marks.
-- Partner page: functional, a dense table; no decoration.
 - Code: small and plain; a beginner should be able to read it. A comment on every function.
 
 ## Rules
