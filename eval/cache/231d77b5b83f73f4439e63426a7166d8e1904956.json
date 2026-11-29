@@ -1,0 +1,33 @@
+{
+  "query": "MoonToken utility token creators presale",
+  "result": {
+    "untrusted_web_content": true,
+    "results": [
+      {
+        "title": "Moon.fun Token Presale | The $MOON Token",
+        "url": "https://moonfun.org",
+        "content": "Buy $MOON Token\n\n## $MOON Tokenomics\n\nTotal Supply: 1,000,000,000\n\n##### Allocation Percentage\n\nPresale\n\n40%\n\nLiquidity\n\n15%\n\nStaking Rewards\n\n20%\n\nMarketing\n\n10%\n\nTeam (Locked 24M)\n\n10%\n\nTreasury\n\n5%\n\nUnsold Tokens: Burned post-presale.\n\n# Roadmap\n\n# Foundation\n\nPlatform setup and security audits.\n"
+      },
+      {
+        "title": "Developer Documentation | MoonSale Launchpad",
+        "url": "https://www.moonsale.app/developer-docs",
+        "content": "If you do not have a token yet, you can create one directly on Moonsale using the Token Generator. Go to Developer Tools in the sidebar and click Token Generator.\n\nToken Generatorin the sidebar.\n\n## Creating a Presale\n\nA standard presale has a fixed token price, a softcap, and a hardcap. Investors p"
+      },
+      {
+        "title": "Medium",
+        "url": "https://icogemhunters.medium.com/ive-been-using-crypto-launchpads-since-2020-moonsale-is-the-first-one-that-actually-makes-sense-cbc56f8e1cc1",
+        "content": "Phase 1 is live: presale and fair launch contracts on both chains, token generator, locker, vesting, AI tokenomics creator, token scanner.\n\nPhase 2 is in progress: MOON token deployment, staking contracts, on-chain revenue distribution, DAO governance module, and Special Vetted Launch voting.\n\nPhase"
+      },
+      {
+        "title": "https://docs.moonke.biz/protocol/lifecycle-of-a-token-launch",
+        "url": "https://docs.moonke.biz/protocol/lifecycle-of-a-token-launch",
+        "content": "Lifecycle of a Token Launch | Moonke.biz Docs\n\nImage 1Image 2 Moonke.biz Docs\n\nSearch...\n\nCtrl K\n\n   Overview \n       🐵Overview\n\n   TRADERS \n       🤝What is Refundable Presale?\n       💲Why Invest?\n       🏧How to Invest?\n       ❓Presale FAQs\n\n   Token Creators \n       📓Why Launch on Moonke?\n\n   "
+      },
+      {
+        "title": "Best Launchpad for Launching Utility Tokens 2026 | ICOGEMHUNTERS",
+        "url": "https://icogemhunters.com/blog/best-decentralized-launchpad-utility-tokens",
+        "content": "MoonSale's vesting tool lets founders configure cliff, linear, and custom vesting schedules on-chain at the point of presale creation. This means the schedule is verifiable by any investor before they contribute, not promised in a whitepaper and enforced by trust. PinkSale offers similar native vest"
+      }
+    ]
+  }
+}

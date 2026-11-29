@@ -1,0 +1,33 @@
+{
+  "query": "Facturo AI invoice automation restaurants hotels Spain",
+  "result": {
+    "untrusted_web_content": true,
+    "results": [
+      {
+        "title": "Craftable Launches \"Invoice AI\" -- Hospitality's First True End-to-End, Human-Free Invoice Automation Solution",
+        "url": "https://finance.yahoo.com/news/craftable-launches-invoice-ai-hospitalitys-223900441.html",
+        "content": "- Invoice AI: Processes invoices in near real time, instantly reading and coding each line item.\n- Mapping AI: Analyzes items and GL accounts to suggest accurate mappings or create new ones automatically.\n- Item AI: Enriches item details with descriptions, images, nutritionals, and supplier data.\n\nT"
+      },
+      {
+        "title": "Invoice App for Freelancers – Invoices & Quotes | Facturo",
+        "url": "https://facturoapp.com/invoice-app-for-freelancers",
+        "content": "Create an invoice with your details, your client's, a unique invoice number, line items and a due date. Invoices and clients are saved in your account. Pick one of 8 PDF styles, download the PDF and send the file yourself by email or WhatsApp. Facturo does not send WhatsApp messages. If you're new t"
+      },
+      {
+        "title": "Facturo",
+        "url": "https://tavily.com/knowledge/company/qLrJ9hfHDPUk",
+        "content": "# Facturo\nID: qLrJ9hfHDPUk\nWebsite: www.facturo.at\nHeadquarters: Vienna, Austria\nLinkedIn: www.linkedin.com/company/facturorechnungen · 4 followers\nIndustry: Software Development\nCompany type: Self-Employed\nBusiness model: B2B\nSaaS: yes\nEmail: hello@facturo.at, office@mueller-kg.at\nPhone: 12345678, "
+      },
+      {
+        "title": "Best AI Invoice Automation for UK Restaurants 2026",
+        "url": "https://blog.getjelly.co.uk/best-ai-invoice-automation-restaurants",
+        "content": "For UK restaurants, pubs and boutique hotels running 1–5 sites, Jelly is the strongest option. It extracts every line item from supplier invoices via OCR, flags price changes through its Price Alert feature, updates dish costs and GP margins in real time, and pushes approved invoices to Xero in one "
+      },
+      {
+        "title": "Invoice Template – 8 Professional PDF Styles | Facturo",
+        "url": "https://facturoapp.com/invoice-template",
+        "content": "| Blank template | Facturo |\n --- |\n| Invoice numbering | You track it by hand | Kept with your invoice history |\n| Totals | Formulas you maintain | Calculated for you |\n| Design | One layout you build | 8 PDF styles |\n| Quotes and expenses | Separate files | In the same app |\n| Cost to start | Free"
+      }
+    ]
+  }
+}

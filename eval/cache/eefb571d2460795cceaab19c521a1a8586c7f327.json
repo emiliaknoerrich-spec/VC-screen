@@ -1,0 +1,33 @@
+{
+  "query": "voltera.example.com founders",
+  "result": {
+    "untrusted_web_content": true,
+    "results": [
+      {
+        "title": "About Us | Voltera",
+        "url": "https://www.voltera.io/about/about-us",
+        "content": "Founded in 2013 by Jesus Zozaya, Katarina Ilić, James Pickard, and Alroy Almeida, Voltera began as an idea — an easy-to-use PCB printer that fits on your desktop. By 2015, that idea came to life with the release of V-One, a PCB printer that can drill, print conductive traces, dispense solder paste, "
+      },
+      {
+        "title": "Made by Waterloo: Prototyping the future of innovation | Waterloo News | University of Waterloo",
+        "url": "https://uwaterloo.ca/news/made-waterloo-prototyping-future-innovation",
+        "content": "Voltera founders from left to right, James Pickard, Katarina Ilić and Jesus Zozaya\n\nVoltera founders from left to right: James Pickard (BASc '13), Katarina Ilić (BASc '13) and Jesus Zozaya (BASc ’13)."
+      },
+      {
+        "title": "Voltera - 2026 Company Profile, Team, Funding & Competitors - Tracxn",
+        "url": "https://tracxn.com/d/companies/voltera/__MeDMDewxEGpEe7BLgoaSWjYAFVZxjGchrE0MT4wDlnA",
+        "content": "## Voltera - About the company\n\nVoltera is a seed company based in Kitchener (Canada), founded in 2013 by Katarina Ilic, Jesus Zozaya, James Pickard and Alroy Almeida. It operates as a Provider of three D printers for the electronics sector. Voltera has raised $55K in funding from T-Hub. The company"
+      },
+      {
+        "title": "How Waterloo’s Voltera Is Upending the World of Electronics | RBCx",
+        "url": "https://www.rbcx.com/ideas/profiles/how-waterloos-voltera-is-upending-the-world-of-electronics",
+        "content": "Voltera’s founders were originally inspired by the 3D-printing boom in the early 2010s. “We started in 2013–– three of us were in the mechatronics program and one of us was in the nanotechnology program. It was the classic story where a few engineering students get together, start a class project, a"
+      },
+      {
+        "title": "Voltera CEO, Founder, Key Executive Team, Board of Directors & Employees",
+        "url": "https://www.cbinsights.com/company/voltera-1/people",
+        "content": "Voltera company logo\n\n# Voltera\n\nvolterapower.com\n\n## Executives\n\n23\n\n# Voltera Management Team\n\n## 23 Team Members\n\nVoltera has 23 executives. Voltera's current Founder, Strategy & Operations is Miguel A. Payán.\n\n| Name | Work History | Title | Status |\n------|\n| Miguel A. Payán |  | Founder, Strat"
+      }
+    ]
+  }
+}

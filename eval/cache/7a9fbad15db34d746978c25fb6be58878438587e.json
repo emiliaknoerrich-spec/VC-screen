@@ -1,0 +1,33 @@
+{
+  "query": "Quillbrook Labs Porto AI product descriptions",
+  "result": {
+    "untrusted_web_content": true,
+    "results": [
+      {
+        "title": "Free AI Product Description Generator - Quillbot AI",
+        "url": "https://quillbot.com/ai-writing-tools/ai-product-description-generator",
+        "content": "Generate well-structured output that helps your customers understand your product.\n\nSpeed up your workflow by easily generating impactful product descriptions.\n\nDraft a detailed and specific prompt\n\nFollow up until you like the results\n\nAdjust the description to make it your own\n\nRefine your writing"
+      },
+      {
+        "title": "Quill AI | Client calls into signed SOWs and on-brand decks",
+        "url": "https://www.quillai.app",
+        "content": "- ### Free\n  \n  $0per month\n  \n  5 meetings and 2 documents a month\n- ### Pro\n  \n  $40per month\n  \n  Frontier model and 20 notetaker hours a month\n- ### Ultra\n  \n  $90per month\n  \n  Unlimited notetaker and transcription\n- ### Enterprise\n  \n  CustomTalk to us\n  \n  Unlimited use, custom integrations a"
+      },
+      {
+        "title": "Bulk Product Descriptions With AI: A Workflow for Accurate Catalog Content | Octocrew",
+        "url": "https://www.octocrew.ai/blog/bulk-product-descriptions-ai-workflow",
+        "content": "If the store submits a product feed to Google Merchant Center, check the fact sheet against that feed too. Google’s description specification asks for descriptions that are consistent with the rest of the product data, including the title, and with your landing pages (Merchant Center Help, Descripti"
+      },
+      {
+        "title": "How generative AI can help brands automate e-commerce product descriptions - CB Insights Research",
+        "url": "https://www.cbinsights.com/research/generative-ai-retail-e-commerce-product-descriptions",
+        "content": "Brands and retailers are turning to generative AI to write copy for e-commerce product descriptions that are more compelling and optimized for SEO.\n\nAccurate and engaging descriptions can boost conversion rates and reduce returns. More than 87% of online shoppers rank product descriptions as being v"
+      },
+      {
+        "title": "Quill, the new AI agent from AirOps, is insanely good. I’ve had the opportunity to be part of the beta testing group, and we’re already applying it in real world SEO and content programs for our… | Mathias Noyez",
+        "url": "https://www.linkedin.com/posts/mathias-noyez_quill-the-new-ai-agent-from-airops-is-insanely-activity-7460328079484243968-weWY",
+        "content": "• Creating content that feels far more natural than what we previously achieved with Claude or even AirOps workflows. Even our most most demanding copywriters said the content is so good. It also learns from feedback, instead of forcing us to constantly adjust prompts ourselves. Instead of building "
+      }
+    ]
+  }
+}

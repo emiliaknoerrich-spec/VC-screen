@@ -1,0 +1,33 @@
+{
+  "query": "Spain AI supplier invoice OCR restaurants hotels accounting startup Ledgerly Tavola",
+  "result": {
+    "untrusted_web_content": true,
+    "results": [
+      {
+        "title": "Ledgerly",
+        "url": "https://tavily.com/knowledge/company/VZnRL5CjgPxk",
+        "content": "# Ledgerly\nID: VZnRL5CjgPxk\nLinkedIn: www.linkedin.com/company/ledgerly06 · 62 followers\nIndustry: Financial Services\nCompany type: Self-Employed\nFounded: 2025 [...] Description: Ledgerly is a modern, client first bookkeeping service tailored for small businesses, freelancers, and creative entrepren"
+      },
+      {
+        "title": "Best restaurant AI invoice automation tools compared",
+        "url": "https://www.marginedge.com/blog/best-restaurant-ai-invoice-automation-tools-compared",
+        "content": "1. MarginEdge: Best overall AI invoice automation for independent restaurants and multi-unit operators\n2. Restaurant365: AP capture with OCR for restaurants already using the R365 accounting suite\n3. xtraCHEF by Toast: Invoice digitization for operators committed to the Toast POS ecosystem, though a"
+      },
+      {
+        "title": "Ledgerly",
+        "url": "https://tavily.com/knowledge/company/GftjFQIgOlqX",
+        "content": "# Ledgerly\nID: GftjFQIgOlqX\nWebsite: www.ledgerly.com\nHeadquarters: St Petersburg, Florida, United States\nLinkedIn: www.linkedin.com/company/ledgerlyassociationaccounting · 81 followers\nIndustry: Accounting\nIndustry codes: SIC 87, 872, NAICS 541, 54121\nCompany type: Privately Held\nBusiness model: B2"
+      },
+      {
+        "title": "Ledgerly",
+        "url": "https://tavily.com/knowledge/company/S7Xt0DyFwWLp",
+        "content": "# Ledgerly\nID: S7Xt0DyFwWLp\nWebsite: www.ledgerly.ca\nHeadquarters: Toronto, Ontario, Canada\nLinkedIn: www.linkedin.com/company/ledgerly-cpa · 41 followers\nIndustry: Accounting\nCompany type: Privately Held\nFounded: 2022\nBusiness model: B2B\nSaaS: no\nSocial profiles: www.instagram.com/ledgerlycpa\nPhone"
+      },
+      {
+        "title": "Accounting Seed introduces AI Invoice Capture to streamline AP automation",
+        "url": "https://finance.yahoo.com/news/accounting-seed-introduces-ai-invoice-142634261.html",
+        "content": "\"Unlike traditional OCR \\[optical character recognition] tools that simply extract text, our feature applies AI to understand patterns and predict coding behaviours. It is not just reading the invoice – it is thinking through how to record it accurately.\"\n\nAI Invoice Capture extends beyond basic OCR"
+      }
+    ]
+  }
+}

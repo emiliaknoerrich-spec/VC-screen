@@ -1,0 +1,133 @@
+/* Shared styles for the analyst page and the partner page. */
+:root {
+  --text: #0F1B2D;
+  --muted: #5B6675;
+  --accent: #0E7C66;
+  --accent-dark: #0A5F4E;
+  --line: #E2E6EB;
+  --soft: #F6F8FA;
+  --advance: #15803D;
+  --needs-info: #B45309;
+  --pass: #4B5563;
+  --error: #B91C1C;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #FFFFFF;
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+a { color: var(--accent); }
+
+header.top {
+  border-bottom: 1px solid var(--line);
+  padding: 16px;
+}
+header.top .inner {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+header.top .brand { font-weight: 600; font-size: 18px; }
+header.top .brand span { color: var(--muted); font-weight: 400; }
+header.top nav a { font-size: 14px; text-decoration: none; }
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 16px 64px;
+}
+
+h1 { font-size: 24px; margin: 0 0 4px; font-weight: 600; }
+.lead { color: var(--muted); margin: 0 0 28px; }
+
+/* Form */
+.field { margin-bottom: 20px; }
+.field label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+.field input, .field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #C9D0D8;
+  border-radius: 6px;
+  font: inherit;
+  color: var(--text);
+  background: #FFFFFF;
+}
+.field textarea { min-height: 220px; resize: vertical; }
+.field input:focus, .field textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+
+button {
+  font: inherit;
+  font-weight: 600;
+  padding: 10px 22px;
+  border-radius: 6px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #FFFFFF;
+  cursor: pointer;
+}
+button:hover { background: var(--accent-dark); }
+button:disabled { opacity: 0.6; cursor: wait; }
+button.secondary { background: #FFFFFF; color: var(--accent); }
+button.secondary:hover { background: var(--soft); }
+
+.status { margin-left: 12px; color: var(--muted); }
+.error { color: var(--error); margin-top: 16px; }
+
+/* Result */
+.result { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 28px; }
+.result-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 12px; }
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.03em;
+}
+.badge.ADVANCE { background: var(--advance); }
+.badge.NEEDS_INFO { background: var(--needs-info); }
+.badge.PASS { background: var(--pass); }
+.meta { color: var(--muted); font-size: 14px; }
+.notice {
+  background: var(--soft);
+  border-left: 3px solid var(--accent);
+  padding: 10px 14px;
+  font-size: 14px;
+  margin: 0 0 20px;
+}
+.memo h2, .memo h3 { font-size: 17px; margin: 24px 0 6px; }
+.memo p { margin: 0 0 10px; }
+.memo ul, .memo ol { margin: 0 0 10px; padding-left: 22px; }
+.memo a { word-break: break-all; }
+
+/* Partner page: dense and functional */
+body.partner { font-size: 13px; line-height: 1.4; }
+body.partner main { max-width: none; padding: 16px; }
+body.partner h1 { font-size: 18px; }
+.filters { margin: 8px 0 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+.filters button { padding: 4px 10px; font-size: 13px; }
+.filters button.active { background: var(--accent); color: #FFFFFF; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--soft); font-weight: 600; white-space: nowrap; }
+tbody tr { cursor: pointer; }
+tbody tr:hover, tbody tr.selected { background: #EEF5F3; }
+td.nowrap { white-space: nowrap; }
+.detail { margin-top: 16px; border: 1px solid var(--line); padding: 12px; }
+.detail h2 { font-size: 15px; margin: 12px 0 4px; }
+.detail pre { white-space: pre-wrap; word-break: break-word; background: var(--soft); padding: 8px; margin: 0; font-size: 12px; }
+.detail textarea { width: 100%; min-height: 60px; font: inherit; margin: 6px 0; padding: 6px; }
+.detail .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.detail button { padding: 5px 12px; font-size: 13px; }

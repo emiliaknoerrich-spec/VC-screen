@@ -1,0 +1,5 @@
+.env
+node_modules
+eval/results
+.DS_Store
+data/screenings.json

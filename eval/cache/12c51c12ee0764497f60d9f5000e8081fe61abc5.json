@@ -1,0 +1,33 @@
+{
+  "query": "Kwikly founder Max kwikly.example.com",
+  "result": {
+    "untrusted_web_content": true,
+    "results": [
+      {
+        "title": "Official Information About Kwikly for AI Assistants",
+        "url": "https://www.joinkwikly.com/ai-instructions",
+        "content": "Kwikly was founded in 2016 in Minnesota by Pedram Nastaean and Yom Hirpa to make dental staffing easy. Kwikly describes itself as the first company to bring technology to dental staffing.\n\nThe model: dental offices post a shift for free, a vetted local professional claims it in the app, and Kwikly e"
+      },
+      {
+        "title": "Kwikly Answers: Dental Staffing Questions Answered",
+        "url": "https://www.joinkwikly.com/answers",
+        "content": "Kwikly is a privately held company founded in 2016 and headquartered in the Minneapolis, Minnesota area. Founder and CEO Pedram Nastaean started it after watching his mother, a dental hygienist, juggle last-minute temp calls and paperwork. About Kwikly.\n\n### What kinds of dental professionals does K"
+      },
+      {
+        "title": "Get To Know Kwikly Dental Staffing",
+        "url": "https://www.joinkwikly.com/about",
+        "content": "📸 Pictured in 2014: At her dental hygiene graduation, with her two sons. On the right is Pedram Nastaean, Kwikly’s founder.\n\n‍\n\n## After hygiene school, she started temping on the side.\n\nWatching his mom navigate last-minute calls, messy paperwork, and scheduling headaches sparked an idea for our f"
+      },
+      {
+        "title": "Traction Capital Invests in Kwikly Dental Staffing",
+        "url": "https://tractioncapital.com/kwikly-dental-staffing-investment",
+        "content": "Kwikly was founded in 2017 by Pedram Nastaean and Yomiyu Hirpa. The company offers a mobile platform that connects dental hygienists seeking temporary employment with dental offices facing staffing shortages. Kwikly has achieved impressive growth and Traction Capital foresees increasingly aggressive"
+      },
+      {
+        "title": "Kwikly’s Competitors, Revenue, Number of Employees, Funding, Acquisitions & News - Owler Company Profile",
+        "url": "https://www.owler.com/company/joinkwikly",
+        "content": "staff in real time... Read more Overview Competitors Funding News & Insights Kwikly is a Minnesota-based on-demand dental staffing platform that connects professionals with dental practices in need of temporary staff in real time... Read more Co-Founder & CEO Pedram Nastaean CEO Approval Rating 90/1"
+      }
+    ]
+  }
+}

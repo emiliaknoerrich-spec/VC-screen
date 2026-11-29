@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DealScreen</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="inner">
+      <div class="brand">DealScreen <span>Faro Ventures</span></div>
+      <nav><a href="/partner">Partner review</a></nav>
+    </div>
+  </header>
+  <main>
+    <h1>Screen a pitch</h1>
+    <p class="lead">Paste a startup's pitch to get a first-pass screening memo for partner review.</p>
+
+    <form id="screen-form">
+      <div class="field">
+        <label for="startup">Startup name</label>
+        <input id="startup" name="startup" required autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="email">Founder e-mail</label>
+        <input id="email" name="email" type="email" required autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="pitch">Paste the pitch (e-mail or deck text)</label>
+        <textarea id="pitch" name="pitch" required></textarea>
+      </div>
+      <button type="submit" id="screen-button">Screen</button>
+      <span class="status" id="status" aria-live="polite"></span>
+    </form>
+
+    <p class="error" id="error" role="alert" hidden></p>
+
+    <section class="result" id="result" hidden>
+      <div class="result-head">
+        <span class="badge" id="badge"></span>
+        <span class="meta" id="meta"></span>
+      </div>
+      <p class="notice">Draft for partner review. Nothing has been sent to the founders.</p>
+      <div class="memo" id="memo"></div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

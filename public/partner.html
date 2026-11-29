@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- Partner page. NOTE: this page has no login yet; the server only listens on localhost. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DealScreen partner review</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="partner">
+  <main>
+    <h1>Partner review</h1>
+    <div class="filters" role="group" aria-label="Filter">
+      <button type="button" class="secondary active" data-filter="all">All</button>
+      <button type="button" class="secondary" data-filter="high">High priority</button>
+      <button type="button" class="secondary" data-filter="waiting">Waiting for partner</button>
+      <a href="/" style="margin-left:auto">Analyst page</a>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Time</th><th>Startup</th><th>Recommendation</th><th>Fit</th><th>Priority</th>
+            <th>Summary</th><th>Partner decision</th><th>Cost (EUR)</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p id="empty" class="meta" hidden>No screenings to show.</p>
+    <section id="detail" class="detail" hidden></section>
+  </main>
+  <script src="/partner.js"></script>
+</body>
+</html>

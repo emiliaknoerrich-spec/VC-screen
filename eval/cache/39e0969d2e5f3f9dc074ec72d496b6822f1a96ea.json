@@ -1,0 +1,33 @@
+{
+  "query": "Quillbrook Inditex Zalando AI product descriptions startup",
+  "result": {
+    "untrusted_web_content": true,
+    "results": [
+      {
+        "title": "Zalando's Innovative Use of AI Transforms Fashion Retail - XTransfer",
+        "url": "https://www.xtransfer.com/wiki/e-commerce/zalandos-innovative-use-of-ai-transforms-fashion-retail",
+        "content": "Zalando uses artificial intelligence to transform how product descriptions and marketing imagery are created. These AI-driven tools ensure that the content you see is not only engaging but also highly relevant to your needs. By leveraging Natural Language Processing (NLP) and Large Language Models ("
+      },
+      {
+        "title": "Zalando AI Product Description Guide",
+        "url": "https://bulkbase.ai/guide/ai-product-description-generator-for-zalando-the-complete-guide",
+        "content": "- ✓ True Bulk Processing: Process 10,000 products from a spreadsheet, not just one at a time.\n- ✓ Multi-Step Automation: Chain actions together (e.g., Generate &gt; Translate &gt; Format) in a single workflow.\n- ✓ Platform-Agnostic: One central tool for all your platforms, not a dozen different lock"
+      },
+      {
+        "title": "Zalando Internal AI Platform: Why They Build vs Buy",
+        "url": "https://www.fashioninnovation.blog/blog/how-zalando-built-internal-ai-platform",
+        "content": "## What does this mean for the fashion-tech startup ecosystem?\n\nThe \"build-first\" mentality of giants like Zalando creates a challenging environment for startups. If a major platform can build a functional version of your product in-house, your value proposition must shift from \"we have AI\" to \"we h"
+      },
+      {
+        "title": "Zalando: How Zalando approaches AI-powered content: accuracy, customer value and human judgement | Zalando Corporate",
+        "url": "https://corporate.zalando.com/en/technology/how-zalando-approaches-ai-powered-content-accuracy-customer-value-and-human-judgement",
+        "content": "That is why we are building a “product truth” engine into our production pipeline. It acts as an AI-powered quality assurance layer, automatically comparing generated content with the original product imagery and checking details such as colour, construction and brand marks. If something looks wrong"
+      },
+      {
+        "title": "Zalando High-Value Attributes: What They Are, Why They Matter, and How to Fill Them from Your PIM | SIXFIT.AI",
+        "url": "https://sixfit.ai/blog/zalando-high-value-attributes-data-enrichment",
+        "content": "Enrichment at scale means deriving attribute values from data the brand already has: product images, supplier sheets and existing descriptions. Zalando offers a version of this within zDirect, where partners can upload raw data and Zalando's AI predicts attribute values for live articles. That indic"
+      }
+    ]
+  }
+}
