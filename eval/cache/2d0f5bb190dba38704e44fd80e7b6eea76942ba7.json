@@ -1,0 +1,33 @@
+{
+  "query": "invoice automation restaurants hotels Spain startup Ledgerly Tavola",
+  "result": {
+    "untrusted_web_content": true,
+    "results": [
+      {
+        "title": "FAICO + Tavola: Automate Your Restaurant Accounting and Management with AI",
+        "url": "https://faico.es/en/blog/tavola-integration-ai-restaurant-management",
+        "content": "\\#### 2. Precise AI Extraction FAICO's advanced AI engine parses the document, extracting all essential details (supplier name, tax ID/NIF, invoice date, subtotal, VAT breakdowns, and total amounts) in a matter of seconds.\n\n\\#### 3. Automatic Synchronization Without lifting a finger, FAICO sends the"
+      },
+      {
+        "title": "Tavola - AI Restaurant Management",
+        "url": "https://tavola.app/en/home",
+        "content": "# Restaurant control in minutes, not hours\n\nTavola is an AI-powered restaurant management SaaS: cost control, stock, and supplier tools for restaurant owners.\n\nTavola is the intelligent assistant that simplifies management: automatically controls costs, stock and suppliers with AI. Start free in les"
+      },
+      {
+        "title": "LedgerLy | Intelligent Finance Automation",
+        "url": "https://www.ledgerly.net.in",
+        "content": "Invoices · Tally · Employees\n\nLedgerLy handles invoice processing, Tally data sync, and employee management in one app — on your desktop, where your data never leaves the machine, or in the cloud with your whole team.\n\nEverything you need\n\nInstead of juggling separate tools, LedgerLy brings invoices"
+      },
+      {
+        "title": "Ledgerly: A Full-Stack Double-Entry Accounting Platform",
+        "url": "https://contra.com/community/KXXj3Mu4-ledgerly-a-full-stack-double-entry-accounting-platform",
+        "content": "What you'll see in under 2 minutes: • Marketing site → signup → login (no credit card, no 12-field form) • Dashboard: cash position, runway and receivables at a glance • Invoices with per-country tax engines and VAT breakdowns • Contacts: customers and suppliers in one place • Expenses with a real a"
+      },
+      {
+        "title": "Ledgerly — Hear your business breathing. | Ledgerly",
+        "url": "https://ledgerly.hybridinteractive.io/welcome",
+        "content": "Client portal\n\n## Your clients already have a door in.\n\nA client portal by magic link. Amount due. Pay. No app accounts to manage — just a calm place for invoices, estimates, and cards on file.\n\n1. 01 Client opens a magic link\n2. 02 Sees what’s due — clearly\n3. 03 Pays. You’re done chasing.\n\nGrow in"
+      }
+    ]
+  }
+}

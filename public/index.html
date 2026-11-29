@@ -3,86 +3,85 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DealScreen · Faro Ventures</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B1A2E'/%3E%3Cpath d='M19.5 9.6 31 5.6v8z' fill='%23E0A526' opacity='.6'/%3E%3Cpath d='M12 8l4-4 4 4z' fill='%23F7F5F0'/%3E%3Crect x='13' y='8' width='6' height='3.2' fill='%23E0A526'/%3E%3Cpath d='M12.6 12h6.8L21 27H11z' fill='%23F7F5F0'/%3E%3Cpath d='M12.1 17h7.8l.3 3h-8.4z' fill='%23E0A526'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#0A0A0B">
+  <title>Screen · FARO DealScreen</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230A0A0B'/%3E%3Cpath d='M8 6h12v3H11.5v5H18v3h-6.5v9H8z' fill='%23F4F4F5'/%3E%3Cpath d='M14 25 28 19.9' stroke='%23FFB020' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="inner">
-      <a class="brand" href="/" aria-label="Faro Ventures DealScreen, analyst page">
-        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
-          <path d="M19.5 9.6 31 5.6v8z" fill="#E0A526" opacity="0.6"/>
-          <path d="M12.5 9.6 3 6.6v6z" fill="#E0A526" opacity="0.3"/>
-          <path d="M12 8l4-4 4 4z" fill="currentColor"/>
-          <rect x="13" y="8" width="6" height="3.2" fill="#E0A526"/>
-          <path d="M12.6 12h6.8L21 27H11z" fill="currentColor"/>
-          <path d="M12.1 17h7.8l.3 3h-8.4z" fill="#E0A526"/>
-          <rect x="8.5" y="27" width="15" height="1.6" rx="0.8" fill="currentColor"/>
-        </svg>
-        <span class="wordmark">Faro Ventures</span>
-        <span class="product">DealScreen</span>
+  <header class="nav">
+    <div class="wrap">
+      <a class="logo" href="/" aria-label="FARO DealScreen, screen a pitch">
+        <span class="logo-word">FARO<svg class="logo-beam" viewBox="0 0 26 12" aria-hidden="true"><line x1="1" y1="11" x2="25" y2="2.3" stroke="#FFB020" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <span class="logo-sub">/ DealScreen</span>
       </a>
-      <div class="header-right">
-        <span class="tagline">First-pass screening. A partner decides.</span>
-        <a class="header-link" href="/partner">Partner review</a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Main">
+          <a href="/" aria-current="page">Screen</a>
+          <a href="/partner">Partner review</a>
+        </nav>
+        <span class="agent-status" id="agent-status" role="status"><span class="dot" aria-hidden="true"></span><span id="agent-status-text">Checking agent</span></span>
       </div>
     </div>
   </header>
-  <div class="beam" aria-hidden="true"></div>
 
-  <main>
-    <div class="analyst-layout">
-      <div class="form-col">
-        <section class="card form-card" aria-labelledby="form-title">
-          <h2 id="form-title">Screen a pitch</h2>
-          <form id="screen-form">
-            <div class="field">
-              <label for="startup">Startup name</label>
-              <input id="startup" name="startup" required autocomplete="off" placeholder="e.g. Facturo AI">
-            </div>
-            <div class="field">
-              <label for="email">Founder e-mail</label>
-              <input id="email" name="email" type="email" required autocomplete="off" placeholder="founder@company.com">
-            </div>
-            <div class="field">
-              <label for="pitch">Paste the pitch (e-mail or deck text)</label>
-              <textarea id="pitch" name="pitch" required aria-describedby="pitch-hint"
-                placeholder="Paste the founder's e-mail or the text of the deck. Round size, stage and location help the screening."></textarea>
-              <p class="hint" id="pitch-hint"><span id="pitch-count" class="num">0</span> characters. Any language; the memo is in English.</p>
-            </div>
-            <button type="submit" id="screen-button" class="btn btn-primary btn-block">
-              <span class="beam-loader" aria-hidden="true"></span>
-              <span id="button-label">Screen pitch</span>
-            </button>
-            <p class="status" id="status" aria-live="polite"></p>
-          </form>
-          <p class="error" id="error" role="alert" hidden></p>
-        </section>
-      </div>
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow fade-up">01 — First-pass screening</p>
+      <h1 class="headline fade-up" style="--d: 60ms">Every pitch, screened against our thesis in under a minute.</h1>
+      <p class="lede fade-up" style="--d: 120ms">The agent checks our pipeline, searches the web and applies the fund thesis. A partner makes every decision.</p>
+    </section>
 
-      <div class="memo-col">
-        <section class="card empty-state" id="empty-state">
-          <svg class="mark-large" viewBox="0 0 32 32" aria-hidden="true">
-            <path class="ray ray-right" d="M19.5 9.6 31 5.6v8z" fill="#E0A526" opacity="0.6"/>
-            <path class="ray ray-left" d="M12.5 9.6 3 6.6v6z" fill="#E0A526" opacity="0.3"/>
-            <path d="M12 8l4-4 4 4z" fill="currentColor"/>
-            <rect x="13" y="8" width="6" height="3.2" fill="#E0A526"/>
-            <path d="M12.6 12h6.8L21 27H11z" fill="currentColor"/>
-            <path d="M12.1 17h7.8l.3 3h-8.4z" fill="#E0A526"/>
-            <rect x="8.5" y="27" width="15" height="1.6" rx="0.8" fill="currentColor"/>
-          </svg>
-          <h2 id="empty-title">Paste a pitch to get a first&#8209;pass memo</h2>
-          <p id="empty-text">The memo appears here: thesis fit, what could be verified, red flags and questions for the founders. A partner reviews every recommendation.</p>
-        </section>
+    <section class="stats fade-up" style="--n: 3; --d: 180ms" aria-label="Screening statistics">
+      <div class="stat"><div class="label">Screenings, last 7 days</div><div class="value" id="stat-week" data-format="int">0</div></div>
+      <div class="stat"><div class="label">Average cost per screening</div><div class="value" id="stat-cost" data-format="eur">EUR 0.000</div></div>
+      <div class="stat"><div class="label">Flagged high priority</div><div class="value" id="stat-high" data-format="pct">0%</div></div>
+    </section>
 
-        <section class="card memo-paper" id="result" aria-labelledby="memo-title" hidden>
-          <h2 id="memo-title" class="visually-hidden">Screening memo</h2>
+    <div class="grid">
+      <section class="span-5 fade-up" style="--d: 240ms" aria-labelledby="pitch-title">
+        <h2 class="eyebrow" id="pitch-title">02 — Pitch</h2>
+        <form id="screen-form">
+          <div class="field">
+            <label for="startup">Startup name</label>
+            <input id="startup" name="startup" required autocomplete="off" placeholder="e.g. Facturo AI">
+          </div>
+          <div class="field">
+            <label for="email">Founder e-mail</label>
+            <input id="email" name="email" type="email" required autocomplete="off" placeholder="founder@company.com">
+          </div>
+          <div class="field">
+            <label for="pitch">Paste the pitch (e-mail or deck text)</label>
+            <textarea id="pitch" name="pitch" required aria-describedby="pitch-hint"
+              placeholder="Paste the founder's e-mail or the text of the deck. Round size, stage and location help the screening."></textarea>
+            <p class="hint" id="pitch-hint"><span id="pitch-count">0</span> characters · any language, memo in English</p>
+          </div>
+          <button type="submit" id="screen-button" class="btn btn-primary btn-block">
+            <span id="button-label">Screen pitch</span><span class="arrow" aria-hidden="true">→</span>
+          </button>
+          <p class="status-line" id="status" aria-live="polite"></p>
+        </form>
+        <p class="error" id="error" role="alert" hidden></p>
+      </section>
+
+      <section class="span-7 fade-up" style="--d: 300ms" aria-labelledby="memo-heading">
+        <h2 class="eyebrow" id="memo-heading">03 — Memo</h2>
+
+        <div class="panel empty-state" id="empty-state">
+          <p>Awaiting pitch<span class="cursor" aria-hidden="true">_</span></p>
+        </div>
+
+        <div class="panel live" id="live" hidden>
+          <div class="live-head"><span>Agent running</span><span class="elapsed" id="elapsed">00:00.0</span></div>
+          <ol class="live-log" id="live-log" aria-live="polite"></ol>
+        </div>
+
+        <article class="panel" id="result" hidden>
           <div class="memo-band">
-            <span class="badge" id="badge"></span>
+            <span class="status" id="badge"></span>
             <dl class="facts" id="meta"></dl>
           </div>
           <p class="notice">
@@ -90,8 +89,12 @@
             Draft for partner review. Nothing has been sent to the founders.
           </p>
           <div class="memo" id="memo"></div>
-        </section>
-      </div>
+          <details class="trace-details" id="trace-details">
+            <summary id="trace-summary">Agent trace</summary>
+            <div id="trace"></div>
+          </details>
+        </article>
+      </section>
     </div>
   </main>
   <script src="/memo.js"></script>

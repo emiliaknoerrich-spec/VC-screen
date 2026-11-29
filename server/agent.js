@@ -33,9 +33,21 @@ function costEur(inputTokens, outputTokens, searches) {
 // options.save (default true): append the record to data/screenings.json.
 // options.searchWeb: replaces the Tavily search (the eval uses a cache).
 // options.stubLog: log_screening only records the fields in memory and is marked "stubbed" in the trace.
+// options.onStep: optional callback for live progress ({type: "model" | "tool_start" | "tool_done", ...}).
+//   It only observes the loop: it cannot change the results, and an error in it is ignored.
 async function screenPitch({ startup, email, pitch }, options = {}) {
   const save = options.save !== false;
   const searchWeb = options.searchWeb || tavilySearch;
+
+  // Tells the caller what the loop is doing, if it asked to know.
+  function notify(event) {
+    if (typeof options.onStep !== "function") return;
+    try {
+      options.onStep(event);
+    } catch (err) {
+      console.error("onStep callback failed:", err.message);
+    }
+  }
 
   const trace = [];
   const toolResults = []; // full, uncut results (the eval judge reads them)
@@ -76,6 +88,7 @@ async function screenPitch({ startup, email, pitch }, options = {}) {
   ];
 
   for (let step = 1; step <= config.MAX_STEPS; step++) {
+    notify({ type: "model", step });
     const response = await getClient().messages.create({
       model: config.MODEL,
       max_tokens: config.MAX_TOKENS,
@@ -95,7 +108,9 @@ async function screenPitch({ startup, email, pitch }, options = {}) {
     messages.push({ role: "assistant", content: response.content });
     const results = [];
     for (const use of toolUses) {
+      notify({ type: "tool_start", name: use.name, input: use.input || {} });
       const result = await runTool(use.name, use.input || {});
+      notify({ type: "tool_done", name: use.name, input: use.input || {}, result: structuredClone(result) });
       const shown = use.name === "log_screening" && options.stubLog ? { ...result, stubbed: true } : result;
       trace.push({ type: "tool", name: use.name, input: use.input, result: short(shown, 200) });
       toolResults.push({ name: use.name, input: use.input, result });
