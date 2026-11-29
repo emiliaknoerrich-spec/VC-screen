@@ -1,0 +1,33 @@
+{
+  "query": "Facturo AI invoices restaurants hotels Spain",
+  "result": {
+    "untrusted_web_content": true,
+    "results": [
+      {
+        "title": "About Us - Factura.ai",
+        "url": "https://factura.ai/about-us",
+        "content": "Today, Factura.ai processes over $1.3B in invoices annually for franchisees, restaurant groups, hotels, accounting firms and more.\n\nEtymology\n\n## What is a Factura?\n\nDerived from the Latin factūra — meaning \"a making\" or \"something made\" — the word evolved across Europe to describe the document that"
+      },
+      {
+        "title": "AIP Podcast EP 81 - AI-Powered Accounts Payable Automation for Multi-Location Businesses by Factura",
+        "url": "https://www.youtube.com/watch?v=xO1uXcfW4xE",
+        "content": "at the forefront of technology. Um number one. Number two, your question around you know restaurants and going beyond restaurants. We actually have and already are beyond restaurants. Um you know we do have hotel customers. We do have property management customers. We've got veterinary clinics. We'v"
+      },
+      {
+        "title": "Facturo · Facturación profesional para tu negocio",
+        "url": "https://facturoapp.com",
+        "content": "Record and categorize expenses easily. Attach receipt photos for accounting backup.\n\n✦\n\n### Facturo keeps growing\n\nYou already have invoices, clients, expenses, and reports in one place. We keep improving the experience so your business is easier to manage.\n\nHow it works\n\n## Invoice in 3 steps\n\nFrom"
+      },
+      {
+        "title": "Te Facturo company information, funding & investors | Dealroom.co",
+        "url": "https://app.dealroom.co/companies/te_facturo",
+        "content": "The service is designed to save time for businesses by handling the entire invoicing process, regardless of whether the merchant has an online invoicing portal. In January 2023, Te Facturo was acquired by Mendel, a Mexican startup focused on corporate cards and expense management. The acquisition wa"
+      },
+      {
+        "title": "Facturación — Recursos de la API | YoFacturo",
+        "url": "https://yo-facturo.com/dev/resources/facturacion",
+        "content": "Endpoint base: `/api/v1/received_invoices`\n\nScopes: `received_invoices:read`, `received_invoices:write`\n\nComo las facturas de compra no se crean campo a campo por la API, no hay un cuerpo de creación. Los siguientes campos son los que devuelve un GET de cada registro:\n\n### Campos [...] | Campo | Tip"
+      }
+    ]
+  }
+}
