@@ -3,7 +3,7 @@ require("dotenv").config({ quiet: true });
 const path = require("path");
 const express = require("express");
 const config = require("./config");
-const { screenPitch } = require("./agent");
+const { screenWithLinkCheck } = require("./linkcheck");
 const { readScreenings, saveDecision } = require("./store");
 
 const app = express();
@@ -24,7 +24,7 @@ app.post("/api/screen", async (req, res) => {
     return res.status(400).json({ error: "Startup name, founder e-mail and pitch are required." });
   }
   try {
-    const { record } = await screenPitch({ startup, email, pitch });
+    const { record } = await screenWithLinkCheck({ startup, email, pitch });
     res.json(record);
   } catch (err) {
     console.error("Screening failed:", err.message);
@@ -105,7 +105,7 @@ app.post("/api/screen/stream", async (req, res) => {
   }
 
   try {
-    const { record } = await screenPitch({ startup, email, pitch }, { onStep });
+    const { record } = await screenWithLinkCheck({ startup, email, pitch }, { onStep });
     send("final", record);
   } catch (err) {
     console.error("Streamed screening failed:", err.message);

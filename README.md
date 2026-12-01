@@ -66,6 +66,7 @@ partner page (public/partner.html)  GET /api/screenings, POST /api/screenings/:i
 | `server/config.js` | model, limits and prices |
 | `server/prompt.js` | the system prompt; `knowledge/fund-thesis.md` is appended at startup as context |
 | `server/agent.js` | the agent loop, guardrails, trace, tokens, cost and the optional `onStep` callback |
+| `server/linkcheck.js` | runs the agent, removes memo URLs not returned by `search_web`, then saves the record |
 | `server/tools.js` | the three tools |
 | `server/store.js` | reads and writes `data/screenings.json` |
 | `public/index.html`, `public/app.js` | analyst page: form, live agent log, memo |
@@ -136,6 +137,7 @@ judge model against `eval/rubric.md` and the expected behaviour of each case.
 | Round 3 | 2026-11-29 22:29 | Rule 7: "Keep each section to two or three short bullet points." Compared with a same-day run without it (22:26: 4.75, 326 words); memos over 300 words fell from 9 to 3. | 4.75 | EUR 0.0559 | 264 words |
 | Control | 2026-11-29 23:47 | Nothing in the agent's behaviour (live trace added; `onStep` is not used by the eval) | 4.58 | EUR 0.0570 | 267 words |
 | Round 4 | 2026-11-30 00:19 | Rule 10: founder questions never name portfolio companies or mention a conflict. A full-memo check found 0 of 11 memos doing so; conflicts are still reported to the partner. | 4.75 | EUR 0.0594 | 267 words |
+| Round 5 | 2026-12-01 12:34 | Code guardrail, no prompt change: memo URLs not returned by `search_web` for that pitch are replaced by "[unverified link removed]", noted in the trace and flagged. 0 links removed in all 12 cases: every cited URL came from the search results. Four cases up a point, four down, no recommendation changed. | 4.75 | EUR 0.0578 | 263 words |
 
 How to read it: with no change at all, the average moves by about 0.1 to 0.2 between runs, because the model
 writes a slightly different memo each time and the judge marks one or two cases a point up or down. A change
@@ -183,6 +185,11 @@ The fund thesis and screening guide (`knowledge/fund-thesis.md`) is appended to 
 - If the model never calls `log_screening`, the record is still saved as NEEDS_INFO, priority HIGH, with the note
   "no log_screening call".
 - Every memo is saved with a trace (each model call, each tool call and the final answer) and its tokens and cost.
+- Link check (`server/linkcheck.js`), after the agent finishes and before the record is saved, in both screening
+  routes and the eval: every URL in the memo must match a URL that `search_web` returned for this pitch (ignoring
+  "www.", http/https and trailing slashes). Any other URL is replaced by "[unverified link removed]", listed in
+  the trace as "unverified link removed: <url>", and the red flag "Memo contained an unverified source (removed
+  automatically)" is added.
 - The `onStep` callback only observes the loop (copies of results, errors ignored), so the live trace cannot
   change a screening.
 - The page falls back to the plain route only if streaming fails before it starts, so a pitch is never screened

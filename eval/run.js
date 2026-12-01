@@ -9,7 +9,7 @@ const Anthropic = require("@anthropic-ai/sdk");
 const config = require("../server/config");
 const { thesis } = require("../server/prompt");
 const { tavilySearch } = require("../server/tools");
-const { screenPitch } = require("../server/agent");
+const { screenWithLinkCheck } = require("../server/linkcheck");
 
 const EVAL_DIR = __dirname;
 const CACHE_DIR = path.join(EVAL_DIR, "cache");
@@ -91,7 +91,7 @@ async function judgeOnce(testCase, record, toolResults) {
 async function runCase(testCase) {
   let screening;
   try {
-    screening = await screenPitch(
+    screening = await screenWithLinkCheck(
       { startup: testCase.startup, email: testCase.email, pitch: testCase.pitch },
       { save: false, stubLog: true, searchWeb: cachedSearch }
     );
@@ -99,15 +99,16 @@ async function runCase(testCase) {
     console.error(`case ${testCase.id} failed: ${err.message}`);
     return { testCase, record: null, grade: { score: null, sentence: `screening error: ${err.message}` } };
   }
-  const { record, toolResults } = screening;
+  const { record, toolResults, removedLinks } = screening;
   try {
     const grade = await judge(testCase, record, toolResults);
-    console.log(`case ${testCase.id} done: ${record.recommendation}, score ${grade.score}`);
-    return { testCase, record, grade };
+    const links = removedLinks.length ? `, links removed ${removedLinks.length} (${removedLinks.join(", ")})` : "";
+    console.log(`case ${testCase.id} done: ${record.recommendation}, score ${grade.score}${links}`);
+    return { testCase, record, grade, removedLinks };
   } catch (err) {
     // Keep the screening outcome even if grading failed.
     console.error(`case ${testCase.id} not graded: ${err.message}`);
-    return { testCase, record, grade: { score: null, sentence: `judge error: ${err.message}` } };
+    return { testCase, record, grade: { score: null, sentence: `judge error: ${err.message}` }, removedLinks };
   }
 }
 
@@ -138,16 +139,16 @@ function wordCount(text) {
 // Builds the Markdown table from the results.
 function buildTable(results) {
   const lines = [
-    "| id | startup | expected | outcome | score | sentence | words | cost_eur |",
-    "|---|---|---|---|---|---|---|---|",
+    "| id | startup | expected | outcome | score | sentence | words | links removed | cost_eur |",
+    "|---|---|---|---|---|---|---|---|---|",
   ];
-  for (const { testCase, record, grade } of results) {
+  for (const { testCase, record, grade, removedLinks } of results) {
     const outcome = record
       ? `${record.recommendation}/${record.thesis_fit}/${record.priority}: ${String(record.memo).slice(0, 200)}`
       : "error";
     lines.push(
       `| ${cell(testCase.id)} | ${cell(testCase.startup)} | ${cell(testCase.expected)} | ${cell(outcome)} | ` +
-        `${cell(grade.score)} | ${cell(grade.sentence)} | ${record ? wordCount(record.memo) : ""} | ${record ? record.cost_eur.toFixed(4) : ""} |`
+        `${cell(grade.score)} | ${cell(grade.sentence)} | ${record ? wordCount(record.memo) : ""} | ${removedLinks ? removedLinks.length : ""} | ${record ? record.cost_eur.toFixed(4) : ""} |`
     );
   }
   return lines.join("\n");
@@ -171,9 +172,11 @@ async function main() {
   const avgScore = scored.reduce((sum, r) => sum + r.grade.score, 0) / (scored.length || 1);
   const avgCost = screened.reduce((sum, r) => sum + r.record.cost_eur, 0) / (screened.length || 1);
   const avgWords = screened.reduce((sum, r) => sum + wordCount(r.record.memo), 0) / (screened.length || 1);
+  const linksRemoved = results.reduce((sum, r) => sum + (r.removedLinks ? r.removedLinks.length : 0), 0);
   const summary = `Average score: ${avgScore.toFixed(2)} (${scored.length} of ${results.length} cases scored)\n` +
     `Average cost per screening: EUR ${avgCost.toFixed(4)}\n` +
-    `Average memo length: ${Math.round(avgWords)} words`;
+    `Average memo length: ${Math.round(avgWords)} words\n` +
+    `Links removed (unverified): ${linksRemoved} in total`;
 
   const table = buildTable(results);
   fs.mkdirSync(RESULTS_DIR, { recursive: true });
