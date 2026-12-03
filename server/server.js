@@ -4,7 +4,7 @@ const path = require("path");
 const express = require("express");
 const config = require("./config");
 const { screenWithLinkCheck } = require("./linkcheck");
-const { readScreenings, saveDecision } = require("./store");
+const { readScreenings, saveDecision, clearDecision } = require("./store");
 
 const app = express();
 const PUBLIC_DIR = path.join(__dirname, "..", "public");
@@ -130,23 +130,48 @@ app.get("/api/screenings", (req, res) => {
   }
 });
 
-// Saves a partner's decision: APPROVED or OVERRIDDEN, with an optional note.
+// Saves a partner's decision.
+// APPROVED: the partner agrees with the agent (note optional).
+// OVERRIDDEN: the partner picks a different recommendation and must explain why in the note.
+// A screening that already has a decision can be changed: the old one stays in partner_history.
 app.post("/api/screenings/:id/decision", async (req, res) => {
   const decision = req.body?.decision;
   const note = String(req.body?.note || "").trim();
+  const recommendation = req.body?.recommendation;
   if (!["APPROVED", "OVERRIDDEN"].includes(decision)) {
     return res.status(400).json({ error: "Decision must be APPROVED or OVERRIDDEN." });
   }
-  if (decision === "OVERRIDDEN" && !note) {
-    return res.status(400).json({ error: "Please add a note explaining the override." });
-  }
   try {
-    const record = await saveDecision(req.params.id, decision, note);
-    if (!record) return res.status(404).json({ error: "Screening not found." });
+    const current = readScreenings().find((r) => r.id === req.params.id);
+    if (!current) return res.status(404).json({ error: "Screening not found." });
+    if (decision === "OVERRIDDEN") {
+      if (!["ADVANCE", "NEEDS_INFO", "PASS"].includes(recommendation)) {
+        return res.status(400).json({ error: "Choose your own recommendation for the override." });
+      }
+      if (recommendation === current.recommendation) {
+        return res.status(400).json({ error: "An override needs a recommendation different from the agent's. Use Approve instead." });
+      }
+      if (!note) return res.status(400).json({ error: "Please add a note explaining the override." });
+    }
+    const record = await saveDecision(req.params.id, decision, note, recommendation);
     res.json(record);
   } catch (err) {
     console.error("Could not save decision:", err.message);
     res.status(500).json({ error: "The decision could not be saved." });
+  }
+});
+
+// Takes a decision back, so the screening is waiting for a partner again (the history keeps it).
+app.delete("/api/screenings/:id/decision", async (req, res) => {
+  try {
+    const current = readScreenings().find((r) => r.id === req.params.id);
+    if (!current) return res.status(404).json({ error: "Screening not found." });
+    if (!current.partner_decision) return res.status(409).json({ error: "This screening is already waiting for a partner." });
+    const record = await clearDecision(req.params.id);
+    res.json(record);
+  } catch (err) {
+    console.error("Could not reopen decision:", err.message);
+    res.status(500).json({ error: "The decision could not be reopened." });
   }
 });
 

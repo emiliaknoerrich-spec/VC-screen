@@ -133,7 +133,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .stat { padding: 20px 24px 22px 0; }
 .stat + .stat { padding-left: 24px; border-left: 1px solid var(--line); }
 .stat .label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.stat .value { margin-top: 6px; font-family: var(--mono); font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.stat .value { white-space: nowrap; margin-top: 6px; font-family: var(--mono); font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 
 /* ---------- 12-column grid ---------- */
 .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 48px 40px; align-items: start; }
@@ -414,10 +414,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .decision { font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; }
 .decision.waiting { color: var(--muted); }
 .decision.APPROVED, .decision.OVERRIDDEN { color: var(--text); }
+.decision.OVERRIDDEN { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+.decision .arrow { color: var(--muted); }
+.decision .status { padding: 1px 8px; font-size: 11px; }
 .empty-table { padding: 40px 0; font-family: var(--mono); font-size: 13px; color: var(--muted); margin: 0; }
 
-/* Below 900px each row becomes a compact card; the header row stays for screen readers. */
-@media (max-width: 900px) {
+/* The list switches to compact cards when its own width is small (a phone, a tablet, or a laptop with the
+   drawer open beside it). The header row stays for screen readers. */
+.list-wrap { container-type: inline-size; }
+@container (max-width: 860px) {
   .list thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .list, .list tbody { display: block; }
   .list tbody tr {
@@ -453,7 +458,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .col-time { grid-area: time; color: var(--muted) !important; }
   .col-time::before, .col-go { display: none !important; }
 }
-@media (min-width: 641px) and (max-width: 900px) {
+@container (min-width: 560px) and (max-width: 860px) {
   .list tbody { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
 }
 
@@ -503,10 +508,48 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .drawer-foot textarea:focus-visible { border-color: var(--amber); outline-offset: 0; outline-width: 1px; }
 .drawer-foot .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
 .drawer-foot .btn { min-height: 44px; }
-.drawer-foot .current { margin: 0 0 10px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
 .drawer-foot .message { font-family: var(--mono); font-size: 12px; color: var(--muted); }
 .drawer-foot .message.is-error { color: var(--error); }
 body.drawer-open { overflow: hidden; }
+
+/* Wide screens: the drawer sits beside the list (below the nav), and the page makes room for it. */
+@media (min-width: 1100px) {
+  body.drawer-side .drawer { top: 65px; width: 560px; }
+  body.drawer-side main.wrap { max-width: none; margin: 0; padding-left: 32px; padding-right: calc(560px + 32px); }
+  body.drawer-side .headline { font-size: clamp(2.25rem, 3.6vw, 3.5rem); }
+  body.drawer-side .stat .value { font-size: 1.5rem; }
+}
+
+/* Decision footer: saved decision, override choice, history. */
+.foot-label { margin: 0 0 6px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.drawer-foot .current { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 8px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.drawer-foot .current .decision { font-size: 13px; }
+.current-note { margin: 0 0 10px; padding: 8px 12px; border-left: 2px solid var(--line-strong); color: #D4D4D8; font-size: 14px; }
+.override-choice { margin: 0 0 12px; padding: 0; border: 0; }
+.override-choice legend { margin-bottom: 8px; padding: 0; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.drawer-foot .choice {
+  display: inline-flex;
+  font-family: var(--sans);
+  letter-spacing: normal;
+  text-transform: none;
+  align-items: center;
+  gap: 8px;
+  margin: 0 8px 8px 0;
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color 150ms var(--ease);
+}
+.drawer-foot .choice:hover { border-color: var(--text); }
+.drawer-foot .choice:has(input:checked) { border-color: var(--amber); background: var(--raised); }
+.drawer-foot .choice input { accent-color: var(--amber); margin: 0; }
+.drawer-foot textarea[aria-invalid="true"],
+.drawer-foot textarea[aria-invalid="true"]:focus-visible { border-color: var(--error); outline-color: var(--error); }
+.btn-text { background: none; border-color: transparent; color: var(--muted); }
+.btn-text:hover { color: var(--text); }
+.drawer-foot p.message { margin: 8px 0 0; min-height: 1.4em; }
+.history-empty { margin: 0; font-family: var(--mono); font-size: 12px; color: var(--muted); }
 
 /* ---------- Load motion ---------- */
 .fade-up { animation: fade-up 480ms var(--ease) both; animation-delay: var(--d, 0ms); }

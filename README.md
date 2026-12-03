@@ -70,7 +70,7 @@ partner page (public/partner.html)  GET /api/screenings, POST /api/screenings/:i
 | `server/tools.js` | the three tools |
 | `server/store.js` | reads and writes `data/screenings.json` |
 | `public/index.html`, `public/app.js` | analyst page: form, live agent log, memo |
-| `public/partner.html`, `public/partner.js` | partner page: stats, list, drawer, decisions |
+| `public/partner.html`, `public/partner.js` | partner page: stats, list, drawer, decisions (approve, override with the partner's own recommendation, change, reopen, history) |
 | `public/memo.js` | shared memo renderer (escapes HTML), trace timeline and small helpers |
 | `public/style.css` | the design system (tokens at the top) |
 | `eval/run.js` | eval runner and judge; `eval/cache/` holds cached search results |
@@ -82,7 +82,8 @@ partner page (public/partner.html)  GET /api/screenings, POST /api/screenings/:i
 | `POST /api/screen` | Runs the agent and returns the saved record as JSON. Unchanged since the first version. |
 | `POST /api/screen/stream` | Runs the same agent and streams server-sent events while it works, then a `final` event with the same JSON as `/api/screen`. |
 | `GET /api/screenings` | All screenings, newest first. |
-| `POST /api/screenings/:id/decision` | Saves `APPROVED` or `OVERRIDDEN` (an override needs a note) with the time. |
+| `POST /api/screenings/:id/decision` | Saves `APPROVED` (note optional) or `OVERRIDDEN` (needs the partner's own recommendation, different from the agent's, and a note). Can be called again to change a decision. |
+| `DELETE /api/screenings/:id/decision` | Reopens a screening: the decision is cleared and it waits for a partner again. |
 
 ## Live agent trace
 
@@ -196,6 +197,7 @@ The fund thesis and screening guide (`knowledge/fund-thesis.md`) is appended to 
   twice by accident.
 - Memos are escaped before they are shown, so HTML or scripts in a pitch or search result cannot run on the page.
 - Nothing leaves the fund: there is no e-mail or other outbound action, and a partner approves or overrides
-  every recommendation; an override needs a note.
+  every recommendation. An override records the partner's own recommendation and a note. A decision can be
+  changed or reopened, and every approve, override and reopen is kept in `partner_history`.
 - The partner page has no login yet. The server only listens on localhost.
 - API keys live only in `.env` (git-ignored). `data/screenings.json` holds founders' data and is git-ignored too.

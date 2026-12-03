@@ -36,18 +36,43 @@ function appendScreening(record) {
   });
 }
 
+// Adds one entry to a record's decision history (older records may not have one yet).
+function addHistory(record, entry) {
+  if (!Array.isArray(record.partner_history)) record.partner_history = [];
+  record.partner_history.push({ ...entry, at: new Date().toISOString() });
+}
+
 // Saves a partner's decision on one screening; returns the updated record or null if not found.
-function saveDecision(id, decision, note) {
+// decision is APPROVED or OVERRIDDEN; recommendation is the partner's own call for an override.
+function saveDecision(id, decision, note, recommendation) {
   return queued(() => {
     const list = readScreenings();
     const record = list.find((r) => r.id === id);
     if (!record) return null;
     record.partner_decision = decision;
+    record.partner_recommendation = decision === "OVERRIDDEN" ? recommendation : null;
     record.partner_note = note || null;
     record.partner_decided_at = new Date().toISOString();
+    addHistory(record, { action: decision, recommendation: record.partner_recommendation, note: record.partner_note });
     writeScreenings(list);
     return record;
   });
 }
 
-module.exports = { readScreenings, appendScreening, saveDecision };
+// Takes a decision back: the screening is waiting for a partner again. The history keeps the old decision.
+function clearDecision(id) {
+  return queued(() => {
+    const list = readScreenings();
+    const record = list.find((r) => r.id === id);
+    if (!record) return null;
+    addHistory(record, { action: "REOPENED", recommendation: null, note: null });
+    record.partner_decision = null;
+    record.partner_recommendation = null;
+    record.partner_note = null;
+    record.partner_decided_at = null;
+    writeScreenings(list);
+    return record;
+  });
+}
+
+module.exports = { readScreenings, appendScreening, saveDecision, clearDecision };
