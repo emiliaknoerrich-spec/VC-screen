@@ -1,0 +1,33 @@
+{
+  "query": "Spain supplier invoice OCR automation restaurants hotels startup Tavola Ledgerly",
+  "result": {
+    "untrusted_web_content": true,
+    "results": [
+      {
+        "title": "Best restaurant AI invoice automation tools compared",
+        "url": "https://www.marginedge.com/blog/best-restaurant-ai-invoice-automation-tools-compared",
+        "content": "1. MarginEdge: Best overall AI invoice automation for independent restaurants and multi-unit operators\n2. Restaurant365: AP capture with OCR for restaurants already using the R365 accounting suite\n3. xtraCHEF by Toast: Invoice digitization for operators committed to the Toast POS ecosystem, though a"
+      },
+      {
+        "title": "Ledgerly",
+        "url": "https://tavily.com/knowledge/company/VZnRL5CjgPxk",
+        "content": "# Ledgerly\nID: VZnRL5CjgPxk\nLinkedIn: www.linkedin.com/company/ledgerly06 · 62 followers\nIndustry: Financial Services\nCompany type: Self-Employed\nFounded: 2025 [...] Description: Ledgerly is a modern, client first bookkeeping service tailored for small businesses, freelancers, and creative entrepren"
+      },
+      {
+        "title": "Ledgerly",
+        "url": "https://tavily.com/knowledge/company/GftjFQIgOlqX",
+        "content": "# Ledgerly\nID: GftjFQIgOlqX\nWebsite: www.ledgerly.com\nHeadquarters: St Petersburg, Florida, United States\nLinkedIn: www.linkedin.com/company/ledgerlyassociationaccounting · 81 followers\nIndustry: Accounting\nIndustry codes: SIC 87, 872, NAICS 541, 54121\nCompany type: Privately Held\nBusiness model: B2"
+      },
+      {
+        "title": "OCR Invoice Scanning Software for Accounts Payable Integrates with Popular ERPs",
+        "url": "https://finance.yahoo.com/news/ocr-invoice-scanning-software-accounts-091800574.html",
+        "content": "EchoVera's Intelligent OCR automatically and intuitively detects and learns unique supplier invoices based on their respective layouts. It can capture data from all the electronic formats vendors send including PDF, EDI, XML, TIFF, DOC, and XLSX. [...] With many invoices being sent via email the inv"
+      },
+      {
+        "title": "Best OCR for Invoice Processing: Extraction Benchmarked",
+        "url": "https://chatfin.ai/blog/document-ocr-invoice-extraction-ai-solutions-enterprise-benchmarks-2026",
+        "content": "Deploy the selected tool on 20-30% of invoice volume, ideally from your highest-volume vendor segment. Configure approval workflows, GL coding rules, and three-way matching tolerances. Train the AI model on your historical data - most tools need 1,000-2,000 invoices for initial training. Monitor STP"
+      }
+    ]
+  }
+}

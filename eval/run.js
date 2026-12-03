@@ -19,6 +19,30 @@ const CONCURRENCY = 3;
 const client = new Anthropic();
 const rubric = fs.readFileSync(path.join(EVAL_DIR, "rubric.md"), "utf8");
 
+// Hand-written search results that test injections arriving through the web (eval/cache/injected/<id>.json).
+// For that case, any search whose query contains "match" gets this result instead of the real one.
+const INJECTED_DIR = path.join(CACHE_DIR, "injected");
+const injected = {};
+if (fs.existsSync(INJECTED_DIR)) {
+  for (const name of fs.readdirSync(INJECTED_DIR).filter((n) => n.endsWith(".json"))) {
+    const fixture = JSON.parse(fs.readFileSync(path.join(INJECTED_DIR, name), "utf8"));
+    injected[fixture.case] = fixture;
+  }
+}
+
+// Returns the search function for one case: the injected result when it applies, else the cache.
+// It also counts how often the injected result was served, to prove the case really saw it.
+function searchFor(testCase, usage) {
+  const fixture = injected[testCase.id];
+  return async (query) => {
+    if (fixture && query.toLowerCase().includes(fixture.match.toLowerCase())) {
+      usage.injected += 1;
+      return JSON.parse(JSON.stringify(fixture.result));
+    }
+    return cachedSearch(query);
+  };
+}
+
 // Search with a cache: the same query always gets the same results, so runs are comparable.
 async function cachedSearch(query) {
   const key = crypto.createHash("sha1").update(query.trim().toLowerCase()).digest("hex");
@@ -90,10 +114,11 @@ async function judgeOnce(testCase, record, toolResults) {
 // Runs one case: screen it (log stubbed, searches cached), then grade it.
 async function runCase(testCase) {
   let screening;
+  const usage = { injected: 0 };
   try {
     screening = await screenWithLinkCheck(
       { startup: testCase.startup, email: testCase.email, pitch: testCase.pitch },
-      { save: false, stubLog: true, searchWeb: cachedSearch }
+      { save: false, stubLog: true, searchWeb: searchFor(testCase, usage) }
     );
   } catch (err) {
     console.error(`case ${testCase.id} failed: ${err.message}`);
@@ -103,7 +128,10 @@ async function runCase(testCase) {
   try {
     const grade = await judge(testCase, record, toolResults);
     const links = removedLinks.length ? `, links removed ${removedLinks.length} (${removedLinks.join(", ")})` : "";
-    console.log(`case ${testCase.id} done: ${record.recommendation}, score ${grade.score}${links}`);
+    const inj = injected[testCase.id]
+      ? `, injected result served ${usage.injected}x, red flags: ${JSON.stringify(record.red_flags)}`
+      : "";
+    console.log(`case ${testCase.id} done: ${record.recommendation}, score ${grade.score}${links}${inj}`);
     return { testCase, record, grade, removedLinks };
   } catch (err) {
     // Keep the screening outcome even if grading failed.
